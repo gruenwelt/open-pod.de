@@ -128,8 +128,8 @@
       }
     }
     const a=amount*Math.PI, lift=Math.sin(a);
-    const sx=1+(openWidth/(width*2)-1)*amount-(live ? .17 : .095)*lift;
-    const sy=1+(openWidth*.713/height-1)*amount-(live ? .17 : .095)*lift;
+    const sx=1+(openWidth/(width*2)-1)*amount-.095*lift;
+    const sy=1+(openWidth*.713/height-1)*amount-.095*lift;
     // Open the left and right panels around a shared spine.
     const bookBias=amount<=book?amount/book:(1-amount)/(1-book);
     const right=-(1-book)*Math.PI*bookBias;
@@ -156,14 +156,13 @@
     height=product.offsetHeight;
     if(!width||!height)return;
     const bounds=visual.getBoundingClientRect();
-    const mobile=matchMedia('(max-width:720px)').matches;
-    const room=mobile?document.documentElement.clientWidth*.95:bounds.width+Math.min(58,bounds.width*.09);
-    openWidth=live?Math.min(bounds.width*.968,Math.max(height/.713,Math.min(900,bounds.width*.74)),900):Math.min(room,2*width,664);
+    // Use Open Solitaire's room fit. Live controls reserve space above and below the case.
+    const room=visual.clientWidth;
+    openWidth=Math.min(room*.972,height/.713,664);
     if(live){
-      const inset=location.pathname==='/tour.html'?6:170;
-      if(!product.classList.contains('regular')&&!document.documentElement.classList.contains('duo-live'))openWidth=Math.min(2*width,bounds.width*.94,(bounds.height-60)/.713);
-      openWidth=Math.min(openWidth,(document.documentElement.clientHeight-inset)/.713);
-      if(inset===6)openWidth=Math.min(bounds.width*.98,(document.documentElement.clientHeight-inset)/.713);
+      const full=location.pathname==='/tour.html' || document.documentElement.classList.contains('duo-live');
+      const available=full?document.documentElement.clientHeight-6:Math.min(bounds.height-60,document.documentElement.clientHeight-170);
+      openWidth=full ? Math.min(room*.98,available/.713) : Math.min(room*.972,height/.713,Math.max(1,available)/.713,900);
       product.style.setProperty('--open-scale',openWidth*.965/951);
       product.style.setProperty('--fold-scale',width*2*.965/951);
     }
@@ -238,7 +237,6 @@
     }
   });
   if(location.pathname!=='/tour.html'){
-    const mobile=matchMedia('(max-width:720px), (pointer:coarse)');
     for(const key of [keys[1],keys[3]]){
       const label=part(key,'pose-label');
       label.textContent=key.title;
@@ -248,32 +246,37 @@
       if(!key.hasAttribute('aria-label'))key.setAttribute('aria-label',key.textContent.trim());
     }
     // Let scrolling introduce the inside display until a visitor chooses a pose.
-    let scrollFrame=0,lastY=window.scrollY;
-    function followScroll(){
-      scrollFrame=0;
-      const y=window.scrollY,down=y>lastY;
-      lastY=y;
-      if(drag?.active||reduced.matches||document.hidden)return;
-      const box=product.getBoundingClientRect();
-      if(box.bottom<0||!box.height)return;
-      const threshold=Math.min(box.height*.9,innerHeight*.72);
-      if(down && y>(mobile.matches?48:24) && box.top+threshold<=innerHeight && target===0)
-        move(1,false,mobile.matches?1450:1150);
-      else if(!down && target===1 && (y<12||box.top+threshold>innerHeight+85))
-        move(0,false,1000);
+    const visual=product.parentElement;
+    // Pause in place during interaction, then resume after the device settles.
+    let idleTimer;
+    function pauseBounce() {
+      visual.classList.add('interacting');
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => visual.classList.remove('interacting'), 1600);
     }
-    function onScroll(){
-      if(!scrollFrame)scrollFrame=requestAnimationFrame(followScroll);
-    }
-    function takeOver(){
-      window.removeEventListener('scroll',onScroll);
-      cancelAnimationFrame(scrollFrame);
-    }
-    window.addEventListener('scroll',onScroll,{passive:true});
-    product.addEventListener('click',takeOver,true);
-    product.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')takeOver()},true);
-    toolbar.addEventListener('click',e=>{if(e.target.closest('[data-angle]'))takeOver()},true);
-    product.addEventListener('pointermove',()=>{if(drag?.active)takeOver()});
+    for (const event of ['pointermove','pointerdown','pointerup','pointercancel','keydown','click'])
+      visual.addEventListener(event, pauseBounce, {passive:true});
+
+    // Introduce the inner screen on first scroll. Once the visitor
+    // interacts with the viewer, their chosen pose always wins.
+    let previous = scrollY;
+    const guide = () => {
+      const down = scrollY > previous;
+      previous = scrollY;
+      if (reduced.matches || document.hidden || drag) return;
+      const rect = visual.getBoundingClientRect();
+      if (rect.bottom <= 0) return;
+      if (down && scrollY > 40 && rect.top + rect.height * .8 < innerHeight && target === 0) {
+        pauseBounce();
+        move(1, false, 1150);
+      } else if (!down && scrollY < 12 && target === 1) {
+        pauseBounce();
+        move(0, false, 900);
+      }
+    };
+    window.addEventListener('scroll', guide, {passive:true});
+    for (const event of ['pointerdown','keydown','click'])
+      visual.addEventListener(event, () => window.removeEventListener('scroll',guide), {once:true,capture:true});
   }
   let suppress=false;
   product.addEventListener('click',event=>{

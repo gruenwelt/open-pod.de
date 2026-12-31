@@ -160,9 +160,6 @@ body[data-look=light] #radio .label7{color:#7041cd}
  .hero .visual{container-type:inline-size}
  .hero .product.hinged{width:min(53.6cqw,332px,46vh)}
 }
-body .wide.flat .hardware,body .wide.flat .hardware i{overflow:visible}
-body .wide.flat .hardware i:nth-child(n+3),#library .wide .hardware i:nth-child(n+3){height:1.04%;top:-.86%}
-body .wide.flat .hardware i:first-child{width:.68%;right:-.48%}
 #demo .stage{container-type:size;margin:0 auto}
 html:not(.duo-live) #demo .stage{max-height:max(324px,calc(100svh - 232px))}
 html:not(.duo-live) #demo .play-device:not(.regular){width:min(46cqw,440px,65cqh);max-width:none}
@@ -184,7 +181,6 @@ html:not(.duo-live) #demo .motion-key{bottom:0;right:5px}
  #demo-duo.hinged:not(.regular) .cover>.frame{
    width:100%;height:100%;aspect-ratio:auto;object-fit:fill
  }
- html:not(.duo-live) #demo .stage:has(.play-device:not(.regular)[data-posture=open]){height:calc(65vw + 76px)}
 }
 .nav37,.bar37{display:none}
 .native-pane[data-style=contemporary]{--violet:#6341c0;--tile:var(--paper);--canvas:#f2f2f7;background:var(--canvas);padding:4px 16px 14px;gap:8px}
@@ -233,15 +229,6 @@ body[data-look=dark] .native-pane[data-style=contemporary]{--canvas:#000;--tile:
 #demo .regular .native-pane[data-style=contemporary] .strip37 .tile36{flex-basis:112px}
 #demo .regular .native-pane[data-style=contemporary] .section37{font-size:19px}
 #demo .regular .native-pane[data-style=contemporary] .bar37{padding:6px 10px}
-/* Each half of the 3D assembly has the cover's aspect, slightly wider
-   than half of the flat SVG. Seat the side wall into the same opaque rim. */
-.hinged .pane .wide{background:#19191b;border-radius:6.7% / 9.6%}
-.hinged .pane .wide>.frame{object-fit:fill;display:block;width:100%;height:100%}
-.hinged .pane.left .wide{border-top-right-radius:0;border-bottom-right-radius:0}
-.hinged .pane.right .wide{border-top-left-radius:0;border-bottom-left-radius:0}
-.hinged .metal .sidewall{left:99%}
-.hinged .metal .facet{left:calc(99% - var(--radius))}
-.hinged .metal .lower-key{display:none}
 .native-pane .nav37{order:-2}
 .native-pane .bar37{order:2}
 .native-pane[data-style=contemporary]{background:var(--canvas)!important}
@@ -251,3 +238,22 @@ body[data-look=dark] .native-pane[data-style=contemporary]{--canvas:#000;--tile:
 #demo .devices36{padding-bottom:6px}
 #demo .stage{isolation:isolate}
 #demo .stage .play-device:not(.regular){max-height:100%}
+
+/* The same glass, rim and folding leaf as Open Solitaire, including the live simulator. */
+:is(#duo-preview,#demo-duo:not(.regular)).hinged{perspective:1600px}
+:is(#duo-preview,#demo-duo:not(.regular)).hinged :is(.hinge,.leaf,.leaf>.metal,.leaf>.cover,.cover>.frame,.wide>.frame){
+ width:100%;height:100%;aspect-ratio:auto;max-height:none;object-fit:fill
+}
+.device>.frame,.wide>.frame{width:100%;height:100%;display:block;object-fit:fill;pointer-events:none}
+:is(#duo-preview,#demo-duo:not(.regular))[data-posture=closed] .leaf{transform-style:flat}
+:is(#duo-preview,#demo-duo:not(.regular))[data-posture=closed] .cover{filter:none}
+:is(#duo-preview,#demo-duo:not(.regular))[data-posture=closed] .cover::before{
+ content:"";position:absolute;inset:1% 1.2%;border-radius:1.5% 13% 13% 1.5% / 1% 9% 9% 1%;
+ box-shadow:0 18px 34px #112c213c,0 3px 8px #0002;pointer-events:none
+}
+.hero .visual.interacting #duo-preview{animation-play-state:running,paused}
+body .hardware i{border:0;position:absolute;display:block;right:calc(-.78 * var(--w));width:var(--w);height:15.7%;border-radius:0 80% 80% 0 / 0 5% 5% 0;background:var(--key);box-shadow:0 0 0 .4px #0007}
+body .hardware i:first-child{top:29.4%}body .hardware i:nth-child(2){top:67.6%}
+body .hardware i:nth-child(n+3){top:-.58%;height:.8%;width:11.5%;left:46.5%;border-radius:8% 8% 0 0 / 85% 85% 0 0;background:linear-gradient(#686763,#fff,#a8a6a2,#454445)}
+body .hardware i:nth-child(4){left:62.4%}
+body .wide .hardware i:nth-child(n+3){left:73%;width:5.8%}body .wide .hardware i:nth-child(4){left:81%}

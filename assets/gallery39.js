@@ -1,6 +1,6 @@
 (()=>{
  const root=new URL('pod37/',document.currentScript.src)
- const asset=(key,thumb=false)=>new URL(key+(thumb?'-sm':'')+'.webp',root).href
+ const asset=(key,thumb=false)=>new URL(key+(thumb?'-sm':'')+'.webp?v=41',root).href
  const names=['Classic','Reimagined','Contemporary']
  function bind(key,change){
   const buttons=document.querySelectorAll('[data-'+key+']')

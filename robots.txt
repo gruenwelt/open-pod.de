@@ -1,1 +1,7 @@
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: *
+Allow: /
+
 Sitemap: https://open-pod.de/sitemap.xml
