@@ -1,0 +1,58 @@
+/* The iPhone and Duo share playback and a single interactive library. */
+#demo .stage:has(.regular){container-type:size}
+#demo #demo-duo.regular{width:min(90cqw,43cqh);aspect-ratio:1320/2868;height:auto;max-width:none;transform:none;scale:1!important;transition:none;perspective:none}
+#demo .regular>.hinge,#demo .regular :is(.frame,.hardware,.lens,.fold-optics),#demo .regular .flat:after{display:none!important}
+#demo .regular>.cover{display:block;position:absolute;inset:0;transform:none;aspect-ratio:auto;height:100%;margin:0;filter:none;border-radius:12% / 5.52%;overflow:hidden}
+#demo .regular .cover .screen,#demo .regular .fold-glass,#demo .regular .fold-pixels,#demo .regular .physical{position:absolute;inset:0;transform:none;width:100%;height:100%;border-radius:0}
+#demo .regular .cover .screen{container-type:inline-size}
+#demo .regular .lcd{inset:8.45% auto auto 6.55%;width:86.9%;height:42.75%;border-radius:2.7cqw;font-size:4.85cqw;letter-spacing:0;box-shadow:0 0 0 .7cqw #767676}
+#demo .regular .bar{min-height:9.2cqw;line-height:1.12}
+#demo .regular .list button:not(.tagged){height:12.5%;min-height:9.4cqw;padding-inline:1.9cqw}
+#demo .regular .wheel{left:5.82%;top:54.1%;width:88.36%;height:40.67%}
+#demo .regular .demo.painted .fold-pixels:after{background-image:url(preview/phone-light.webp);clip-path:ellipse(44.1% 20.3% at 50% 74.4%)}
+#demo .regular .demo.painted.dark-ink .fold-pixels:after{background-image:url(preview/phone-dark.webp)}
+#demo .regular .art{background:none;box-shadow:none;width:auto;height:auto}
+#demo .regular .art:after{content:"♫";font-size:17cqw}
+#demo #demo-duo.regular[data-posture=open]{width:min(94cqw,202cqh,1050px);aspect-ratio:2868/1320}
+#demo .regular[data-posture=open]>.cover,#demo .regular[data-posture=closed]>.flat{display:none}
+#demo .regular .flat,#demo .regular .flat .library-ui{inset:0;aspect-ratio:auto;width:100%;height:100%;transform:none;border-radius:5.52% / 12%;overflow:hidden}
+#demo .regular .flat .native-pane{width:956px;height:440px;transform:scale(var(--phone-scale,1));padding:4px 66px 24px;gap:4px;--selected:#6240bc}
+#demo .regular .native-pane .music-head{display:grid;grid-template-columns:211px minmax(0,1fr) 211px;gap:12px;height:60px;align-items:center}
+#demo .regular .transport{height:44px;width:144px;display:block}
+#demo .regular .transport>div{gap:6px}
+#demo .regular .transport button{width:44px;height:44px;margin:0}
+#demo .regular .right-tools [data-cmd=browse],#demo .regular .transport label,.native-pane:after{display:none}
+#demo .regular .readout{display:grid;grid-template-columns:1fr 134px;grid-template-rows:22px 16px;gap:5px 9px;align-content:center;height:60px;padding:0 24px}
+#demo .regular .readout strong,#demo .regular .readout span{grid-column:1;min-width:0;text-overflow:ellipsis}
+#demo .regular .readout input{grid-area:1/2;width:100%;margin:0}
+#demo .regular .readout small{grid-area:2/2;white-space:nowrap}
+#demo .regular .readout:has(input[hidden]){display:flex;gap:1px}
+#demo .regular .library-grid{grid-template-columns:178px minmax(0,1fr)}
+#demo .regular .library-foot{height:44px;padding:0 4px}
+#demo .regular .library-foot button{height:34px;width:41px}
+#demo .regular .library-grid :is(.entry,.source-list button:not([data-cmd])){min-height:44px}
+.native-pane .pod-title{display:flex;align-items:center;justify-content:center;gap:3px;height:auto;font-weight:650;white-space:nowrap}
+.native-pane .library-foot .stats{display:flex;align-items:center;justify-content:center;gap:14px;min-width:0;flex:1}
+.native-pane .library-foot .stats>span{flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#demo .regular .flat .native-pane{--selected:#6240bc}
+#demo .model-picker{display:flex;width:max-content;margin:0 auto 10px;gap:4px;padding:4px;background:var(--panel);border-radius:32px;position:relative;z-index:3}
+#demo .model-picker button{font:600 14px/1 system-ui;color:var(--muted);height:40px;padding:0 21px;border-radius:26px}
+#demo .model-picker [aria-pressed=true]{background:var(--chip);color:var(--fg);box-shadow:0 1px 4px #0002}
+#demo:has(.model-picker) .regular>:is(.cover,.flat){outline:5px solid #25252a;box-shadow:0 14px 40px #0003}
+#demo:has(.model-picker) .regular>.flat{outline-offset:0}
+#demo .stage:has(.regular[data-posture=open] .interactive){height:clamp(204px,49vw,520px)}
+.duo-live #demo .stage:has(.regular){height:auto!important}
+#demo .regular .native-pane .music-table:not(.radio-list){--cells:32% 56px repeat(2,minmax(0,1fr));font-size:14px}
+#demo .regular .music-table:not(.radio-list) .song-row span:nth-child(5),#demo .regular [data-sort=genre],#demo .regular [data-sort=played]{display:none}
+#demo .regular .browsers{height:44px;gap:6px;border:0;border-radius:4px;background:none}
+#demo .regular .browsers>div{display:flex;align-items:center;background:var(--chrome);gap:4px;border:1px solid var(--edge);border-radius:6px}
+#demo .regular .browsers .strip{border:0;background:none;font-weight:650;position:static;padding:0 6px}
+#demo .regular .browsers select{font:inherit;color:inherit;background:transparent;flex:1;min-width:0;height:100%;border:0}
+#demo .regular .sources>.strip,#demo .regular .music-table .columns{height:44px}
+#demo .regular .library-foot .stats{font-size:14px}
+#demo .regular .pod-title{font-size:16px}
+#demo .regular .demo .physical{object-fit:fill}
+#demo .regular .native-pane .readout{font-size:13px}
+#demo .regular .native-pane .readout strong{font-size:14px}
+#demo .regular .native-pane .readout.idle strong{font-size:24px}
+#demo .regular .native-pane .readout small{justify-self:center}

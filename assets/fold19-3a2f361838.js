@@ -1,0 +1,299 @@
+(() => {
+  function mountDuo(product, live) {
+  const action = document.querySelector('.duo-tools .positions');
+  const cover = product.querySelector('.device');
+  const inside = document.querySelector('#library .wide');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const toolbar = action.parentElement;
+  const keys=[...action.querySelectorAll('button')];
+  const part = (parent, name) => {
+    const node = document.createElement('span');
+    node.className = name;
+    parent.append(node);
+    return node;
+  };
+  function display(parent, extra) {
+    const node = part(parent,'wide '+extra);
+    if(live){
+      const screen=part(node,'library-ui');
+      screen.lang='en';
+      if(extra!=='flat')node.inert=true;
+    }
+    for(const source of inside.children) {
+      if(live && !source.classList.contains('frame'))continue;
+      const image = source.cloneNode(false);
+      image.loading = 'eager';
+      image.alt = '';
+      node.append(image);
+    }
+    return node;
+  }
+  const hinge = part(product,'hinge');
+  const base = part(hinge,'wing');
+  display(part(base,'pane right'),'');
+  const leaf = part(hinge,'leaf');
+  display(part(leaf,'pane left'),'');
+  // Both panels have their own outside wall, rounded end caps and a hinge pin.
+  for(const panel of [base,leaf]){
+    const metal=part(panel,'metal');
+    metal.setAttribute('aria-hidden','true');
+    const rail=part(metal,'sidewall');
+    // The camera half carries both side controls. The cover rail is plain.
+    if(panel===base){
+      part(rail,'side-key');
+      part(rail,'lower-key');
+    }
+    part(metal,'pin');
+    for(const side of ['upper','lower']){
+      const cap=part(metal,'cap '+side);
+      if(panel===base && side==='upper'){
+        part(cap,'vol-up');part(cap,'vol-down');
+      }
+      for(let j=0;j<10;j++){
+        const arc=part(metal,'facet '+side);
+        const angle=(j+.5)*Math.PI/20;
+        arc.style.setProperty('--angle',(side==='upper'?-1:1)*(j+.5)*9+'deg');
+        arc.style.setProperty('--light',String(.76+.32*Math.sin(angle*3)));
+      }
+    }
+  }
+  cover.classList.add('cover');
+  leaf.append(cover);
+  display(product,'flat');
+  product.classList.add('hinged');
+  if(!live){
+    product.setAttribute('role','button');
+    product.tabIndex=0;
+    action.hidden=false;
+  }
+  const flat=product.querySelector('.flat');
+  function mirror() {
+    if(!live)return;
+    const source=flat.querySelector('.library-ui');
+    for(const twin of hinge.querySelectorAll('.library-ui')){
+      twin.replaceChildren(...Array.from(source.children,node=>node.cloneNode(true)));
+      for(const field of twin.querySelectorAll('[data-scroll]'))
+        field.scrollTop=source.querySelector('[data-scroll="'+field.dataset.scroll+'"]').scrollTop;
+    }
+  }
+  let amount=0, target=0, turn=0, rotated=false, raf=0, width, height, openWidth, drag=null;
+  const clamp=x=>Math.max(0,Math.min(x,1));
+  const book=.72;
+  function render(t,r=turn) {
+    amount=clamp(t);turn=clamp(r);
+    const state=amount===0?'closed':amount===1?'open':amount===book?'book':'moving';
+    if(live && product.dataset.posture!==state){
+      if(state==='moving')mirror();
+      cover.inert=state!=='closed';flat.inert=state!=='open';
+    }
+    product.dataset.posture=state;
+    if(!live && product.dataset.rotated!==String(r>.5)){
+      product.dataset.rotated=String(r>.5);
+      for(const img of product.querySelectorAll('.screen img,.wide img:not(.frame)')){
+        img.dataset.defaultSrc ||= img.getAttribute('src');
+        const pose=img.closest('.screen')?'landscape':'portrait';
+        const mode=img.matches('.night,.inside-dark')?'dark':'light';
+        img.src=r>.5?new URL(pose+'-'+mode+'.webp',img.src).href:img.dataset.defaultSrc;
+      }
+    }
+    // Only the moving leaf defocuses. Keep the stationary panel and frame sharp.
+    const blend=clamp((amount-.05)/(book-.05));
+    const blur=reduced.matches||blend===1?0:Math.sin(Math.PI*blend)**2;
+    product.style.setProperty('--defocus',blur ? 'blur('+(blur*width*.031).toFixed(2)+'px)' : 'none');
+    product.style.setProperty('--zoom',1+.065*blur);
+    const a=amount*Math.PI, lift=Math.sin(a);
+    const sx=1+(openWidth/(width*2)-1)*amount-.095*lift;
+    const sy=1+(openWidth*.713/height-1)*amount-.095*lift;
+    // Open the left and right panels around a shared spine.
+    const bookBias=amount<=book?amount/book:(1-amount)/(1-book);
+    const right=-(1-book)*Math.PI*bookBias;
+    const span=Math.cos(right)-Math.max(0,-Math.cos(a));
+    const shift=width*(.5-sx*.5*span)+width*.024*sx*lift;
+    const pitch=lift*6;
+    hinge.style.transform='translateX('+shift+'px) rotateX('+pitch+'deg) scale3d('+sx+','+sy+','+sx+')';
+    leaf.style.transform='rotateY('+(-180*amount)+'deg)';
+    base.style.transform='rotateY('+(right*180/Math.PI)+'deg)';
+    product.style.setProperty('--shine',lift.toFixed(3));
+    product.style.setProperty('--shade',(.46*lift).toFixed(3));
+    const rad=r*Math.PI/2, c=Math.cos(rad), sn=Math.sin(rad);
+    const w=width*(1-amount)+amount*openWidth;
+    const h=height*(1-amount)+amount*openWidth*.713;
+    const scale=live?1:Math.min(1,openWidth/(w*c+h*sn),height/(h*c+w*sn));
+    product.style.rotate=(r*90)+'deg';
+    product.style.scale=scale;
+    if(!live)toolbar.style.transform='translateY('+(-Math.max(0,height-(h*c+w*sn)*scale)*.35)+'px)';
+  }
+  function measure() {
+    const visual=product.parentElement;
+    width=product.offsetWidth;
+    height=product.offsetHeight;
+    if(!width||!height)return;
+    const bounds=visual.getBoundingClientRect();
+    const mobile=matchMedia('(max-width:720px)').matches;
+    const room=mobile?document.documentElement.clientWidth*.95:bounds.width+Math.min(58,bounds.width*.09);
+    openWidth=live?Math.min(bounds.width*.968,Math.max(height/.713,Math.min(900,bounds.width*.74)),900):Math.min(room,height/.713,664);
+    if(live){
+      const inset=location.pathname==='/tour.html'?6:170;
+      openWidth=Math.min(openWidth,(document.documentElement.clientHeight-inset)/.713);
+      if(inset===6)openWidth=Math.min(bounds.width*.98,(document.documentElement.clientHeight-inset)/.713);
+      product.style.setProperty('--open-scale',openWidth*.965/951);
+      product.style.setProperty('--fold-scale',width*2*.965/951);
+    }
+    const depth=Math.max(10,width*.058);
+    for(const metal of hinge.querySelectorAll('.metal')){
+      const R=width*.131;
+      metal.style.setProperty('--radius',R+'px');
+      metal.style.setProperty('--arc',2*R*Math.tan(Math.PI/40)+.7+'px');
+    }
+    product.style.setProperty('--open-width',openWidth+'px');
+    product.style.setProperty('--depth',depth+'px');
+    render(amount);
+  }
+  function describe() {
+    if(live)return;
+    const ix=target===0?1:target===book?2:3;
+    keys.forEach((key,i)=>key.setAttribute('aria-pressed',String(i===0?rotated:i===ix)));
+    product.setAttribute('aria-label',(target===1?product.dataset.fold:product.dataset.unfold)+' iPhone Duo · '+(target?inside:cover).querySelector('img').alt);
+    product.setAttribute('aria-expanded',String(target>0));
+  }
+  function move(next, rotate=rotated) {
+    cancelAnimationFrame(raf);
+    target=next;rotated=rotate;
+    describe();
+    const start=amount, from=turn, to=Number(rotated);
+    const duration=Math.max(850*Math.sqrt(Math.abs(target-start)),760*Math.abs(to-from));
+    if(reduced.matches||!duration){render(next,to);return}
+    const begin=performance.now();
+    function tick(now){
+      const p=clamp((now-begin)/duration), v=p*p*(3-2*p);
+      if(p===1){render(next,to);return}
+      render(start+(next-start)*v, from+(to-from)*v);
+      raf=requestAnimationFrame(tick);
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  if(!live)new ResizeObserver(measure).observe(product.parentElement);
+  else window.addEventListener('resize',measure);
+  new ResizeObserver(measure).observe(product);
+  describe();
+  measure();
+  if(live){
+    return {flat:flat.querySelector('.library-ui'),mirror,
+      change(open){move(Number(open))},
+      guide(amountNow){
+        cancelAnimationFrame(raf);
+        if(amount===amountNow)return;
+        target=Number(amountNow>=.5);
+        render(amountNow);
+      }
+    };
+  }
+  keys[0].onclick=()=>move(target,!rotated);
+  keys[1].onclick=()=>move(0);
+  keys[2].onclick=()=>move(book);
+  keys[3].onclick=()=>move(1);
+  function toggle(){move(target===1?0:1)}
+  product.addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.key===' ') {
+      event.preventDefault();
+      if(!event.repeat)toggle();
+    }
+  });
+  // The phone briefly opens as it scrolls into view. Manual input takes
+  // priority, and the hint never replays when scrolling back to the top.
+  if(location.pathname!=='/tour.html'){
+    const mobile=matchMedia('(max-width:720px), (pointer:coarse)');
+    for(const key of [keys[1],keys[3]]){
+      const label=part(key,'pose-label');
+      label.textContent=key.title;
+      label.dir='auto';
+    }
+    for(const key of toolbar.querySelectorAll('button[data-look]')){
+      if(!key.hasAttribute('aria-label'))key.setAttribute('aria-label',key.textContent.trim());
+    }
+    let observer,wait=0,peek=0,shown=false;
+    function stopHint(){
+      shown=true;
+      clearTimeout(wait);
+      cancelAnimationFrame(peek);
+      observer?.disconnect();
+      product.classList.remove('peeking');
+    }
+    function hint(){
+      if(shown||drag||reduced.matches||!mobile.matches||document.hidden||target||rotated||amount)return;
+      shown=true;
+      product.classList.add('peeking');
+      const start=performance.now();
+      const ease=x=>.5-.5*Math.cos(Math.PI*clamp(x));
+      function frame(now){
+        const t=now-start;
+        if(t>=2800){render(0);stopHint();return}
+        render(.86*(ease(t/960)-ease((t-1830)/970)));
+        peek=requestAnimationFrame(frame);
+      }
+      peek=requestAnimationFrame(frame);
+    }
+    function takeOver(){
+      const playing=product.classList.contains('peeking');
+      stopHint();
+      if(playing&&!drag)move(target);
+    }
+    if(mobile.matches&&!reduced.matches&&'IntersectionObserver' in window){
+      observer=new IntersectionObserver(([entry])=>{
+        clearTimeout(wait);
+        if(!shown&&entry.intersectionRatio>=.58)wait=setTimeout(hint,560);
+        else if(shown&&!entry.isIntersecting)takeOver();
+      },{threshold:[0,.58]});
+      observer.observe(product);
+      product.addEventListener('pointerdown',()=>{
+        if(product.classList.contains('peeking')){stopHint();move(target)}
+      });
+      product.addEventListener('pointermove',()=>{if(drag?.active)stopHint()});
+      product.addEventListener('click',stopHint,true);
+      product.addEventListener('keydown',takeOver,true);
+      toolbar.addEventListener('click',takeOver,true);
+      reduced.addEventListener('change',takeOver);
+      mobile.addEventListener('change',takeOver);
+    }
+  }
+  let suppress=false;
+  product.addEventListener('click',event=>{
+    if(!suppress || event.detail===0)toggle();
+    suppress=false;
+  });
+  product.addEventListener('pointerdown',event=>{
+    if(!event.isPrimary || event.button!==0)return;
+    suppress=false;
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY,start:amount,active:false};
+    product.setPointerCapture(event.pointerId);
+  });
+  product.addEventListener('pointermove',event=>{
+    if(drag?.id!==event.pointerId)return;
+    const dx=rotated?drag.y-event.clientY:drag.x-event.clientX;
+    if(!drag.active) {
+      if(Math.abs(dx)<7 || Math.abs(dx)<Math.abs(rotated?drag.x-event.clientX:drag.y-event.clientY))return;
+      cancelAnimationFrame(raf);
+      suppress=drag.active=true;
+      product.classList.add('dragging');
+    }
+    drag.value=clamp(drag.start+dx/(width*.72));
+    if(!reduced.matches){
+      render(drag.value);
+    }
+  });
+  function release(event) {
+    if(drag?.id!==event.pointerId)return;
+    product.classList.remove('dragging');
+    if(drag.active) {
+      const delta=drag.value-drag.start;
+      move(event.type==='pointercancel'?target:Math.abs(delta)>.16?Number(delta>0):[0,book,1].sort((a,b)=>Math.abs(a-amount)-Math.abs(b-amount))[0]);
+    }
+    drag=null;
+  }
+  product.addEventListener('pointerup',release);
+  product.addEventListener('pointercancel',release);
+  reduced.addEventListener('change',()=>move(target));
+  }
+  mountDuo(document.querySelector('#duo-preview'),false);
+  window.mountOpenPodDuo=product=>mountDuo(product,true);
+})();

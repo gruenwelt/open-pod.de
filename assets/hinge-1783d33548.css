@@ -1,0 +1,61 @@
+.duo-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;position:relative;max-width:100%}
+.fold-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;min-width:118px;padding:0 17px;border-radius:32px;background:color-mix(in srgb,var(--accent) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--accent) 36%,transparent);color:var(--accent);font-size:14px;font-weight:600;white-space:nowrap}
+.fold-action svg{width:21px;height:21px}
+.fold-action[aria-expanded=false] .inward,.fold-action[aria-expanded=true] .directions{display:none}
+.fold-action:hover{background:color-mix(in srgb,var(--accent) 22%,var(--bg));border-color:var(--accent)}
+.fold-action:active{transform:scale(.96)}
+.wide>.inside-dark{inset:2.6% 1.9% 2.3% 1.6%;width:96.5%;height:95.1%;border-radius:5.55% / 7.79%;opacity:0;transition:opacity .42s}
+body[data-look=dark] .inside-dark{opacity:1}
+.product.hinged{position:relative;aspect-ratio:724/1002;perspective:1600px;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;cursor:pointer}
+.hinged img{pointer-events:none;-webkit-user-drag:none}
+.hinged:focus-visible{outline:none}
+.hinged:focus-visible .cover,.hinged:focus-visible .flat{outline:3px solid var(--accent);outline-offset:6px;border-radius:10%}
+.hinged .hinge,.hinged .leaf,.hinged .pane,.hinged .cover,.hinged .rim{position:absolute;inset:0;transform-origin:0 50%}
+.hinged .hinge,.hinged .leaf{transform-style:preserve-3d}
+.hinged .cover{transform:translateZ(1px);backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:none}
+.hinged .pane{overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.hinged .left{transform:rotateY(180deg);transform-origin:center}
+.hinged .pane .wide{position:absolute;top:0;width:200%;height:100%;filter:none}
+.hinged .right .wide{right:0}
+.hinged .left .wide{left:0}
+.hinged .rim{width:var(--depth);left:98.1%;height:87%;top:6.5%;transform:rotateY(90deg) translateX(-50%);background:linear-gradient(90deg,#363637,#d6d3cd 23%,#888785 58%,#24242a);border-radius:4px;backface-visibility:hidden}
+.hinged .pane:after,.hinged .cover:after{content:"";position:absolute;inset:1% 0;pointer-events:none}
+.hinged .right:after{background:linear-gradient(to right,#000b,transparent 85%);opacity:var(--shade);border-radius:0 11% 11% 0}
+.hinged .left:after{background:linear-gradient(107deg,#ffffff38,transparent 30%,#0002 70%,#0008);opacity:var(--shine);border-radius:11% 0 0 11%}
+.hinged .cover:after{background:linear-gradient(110deg,transparent 12%,#ffffff66 38%,#fff0 60%,#0002 100%);opacity:var(--shine);border-radius:2% 12% 12% 2%}
+.hinged .flat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--open-width)}
+.hinged .flat:after{content:"";position:absolute;inset:2.7% 48% 2.7%;background:linear-gradient(90deg,transparent,#0001 42%,#fff1 63%,transparent);pointer-events:none}
+.hinged[data-posture=closed] :is(.right,.rim,.left,.flat),.hinged[data-posture=moving] .flat,.hinged[data-posture=open] .hinge{display:none}
+.hinged[data-posture=closed] .cover{filter:drop-shadow(0 26px 26px #0005) drop-shadow(0 5px 5px #0002);transform:none}
+.hinged[data-posture=moving] .right{filter:drop-shadow(0 16px 21px #0004)}
+.hinged[data-posture=open]{pointer-events:none}
+.hinged[data-posture=open] .flat{pointer-events:auto}
+.hinged.dragging{cursor:grabbing}
+@media(max-width:1060px){.duo-tools{gap:8px}.duo-tools .switch button{min-width:78px}.fold-action{min-width:106px;padding-inline:12px}}
+@media(max-width:480px){
+ .duo-tools{max-width:97vw;flex-wrap:nowrap;gap:7px}
+ .duo-tools .switch button,html:not(:lang(en)) .duo-tools .switch button{min-width:70px;padding:0 8px;gap:5px;font-size:13px}
+ .fold-action{font-size:13px;gap:6px;min-width:98px;padding-inline:12px}
+ .product.hinged{perspective:1100px}
+}
+@media(max-width:420px){
+ html:not(:lang(en)) .duo-tools .switch svg{display:none}
+ html:not(:lang(en)) .duo-tools .switch button{min-width:60px;padding:0 7px}
+}
+@media(max-width:365px){.duo-tools .switch svg{display:none}.fold-action{padding-inline:9px;min-width:88px}.duo-tools .switch button{min-width:57px}}
+@media(min-width:721px) and (max-width:895px){
+ .duo-tools{gap:7px;flex-wrap:nowrap}
+ .duo-tools .switch button,html:not(:lang(en)) .duo-tools .switch button{min-width:68px;padding:0 7px;font-size:13px;gap:5px}
+ .fold-action{min-width:92px;font-size:13px;gap:6px;padding-inline:10px}
+}
+
+/* The cover is an absolute face of the moving leaf. Only the device
+   container sets the aspect ratio, even while Safari resizes its bars. */
+#duo-preview.hinged .hinge,
+#duo-preview.hinged .leaf,
+#duo-preview.hinged .leaf > .metal,
+#duo-preview.hinged .leaf > .cover,
+#duo-preview.hinged .cover > .frame {
+  width:100%;height:100%;aspect-ratio:auto;max-height:none;
+}
+#duo-preview.hinged .cover > .frame {object-fit:fill}

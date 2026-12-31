@@ -1,0 +1,7 @@
+.phone-pair{display:grid;grid-template-columns:26fr 57fr;align-items:center;gap:6%;max-width:920px;margin:0 auto 28px;direction:ltr}
+.phone-pair img{display:block;width:100%;height:auto;border-radius:12% / 5.5%;outline:clamp(3px,.5vw,7px) solid #242329;box-shadow:0 12px 40px #13102333}
+.phone-pair img+img{border-radius:5.5% / 12%}
+.details .device-note{max-width:640px;margin:0 auto clamp(56px,8vw,104px);text-align:center;text-wrap:pretty;color:var(--muted);font-size:clamp(16px,1.8vw,20px)}
+@media(max-width:600px){.phone-pair{grid-template-columns:1fr;gap:24px;justify-items:center}.phone-pair img:first-child{width:46%}}
+
+#duo-preview[data-rotated=true] .cover .screen img{width:145.5%;height:68.7%;left:50%;top:50%}

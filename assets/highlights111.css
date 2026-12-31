@@ -1,0 +1,9 @@
+
+#demo .regular .flat .native-pane{padding-bottom:12px}
+.card.feature111{background:radial-gradient(ellipse at 30% 100%,#8963e855,transparent 90%),var(--panel)}
+.device.panel111{display:grid!important;position:relative!important;aspect-ratio:auto!important;background:none!important;box-shadow:none!important;border:none!important;border-radius:0!important;gap:14px;width:100%!important;height:auto!important;padding:0!important;transform:none!important;margin:16px auto 24px!important}
+.device.panel111:before,.device.panel111:after{display:none!important}
+.panel111 img{position:static!important;display:block;width:100%;height:auto;border-radius:6% / 13%;border:5px solid #191721}
+.panel111 img.tall{width:53%;margin:auto;border-radius:14% / 6.5%}
+.focus-shot .panel111{max-width:min(82vw,80vh,780px);max-height:68vh;overflow:auto}
+.focus-shot .panel111 img.tall{width:min(58vw,30vh)}

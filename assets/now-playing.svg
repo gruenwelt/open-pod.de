@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2880" height="1440" viewBox="0 0 1200 600" font-family="system-ui,sans-serif" fill="#fff">
+<defs><linearGradient id="wash" x1="0" x2="1" y2=".6"><stop stop-color="#23132d"/><stop offset=".6" stop-color="#63394a"/><stop offset="1" stop-color="#2a1a39"/></linearGradient><clipPath id="cover"><rect x="712" y="106" width="408" height="408" rx="24"/></clipPath></defs>
+<rect width="1200" height="600" rx="44" fill="url(#wash)"/>
+<g fill="#ffffff1c" stroke="#ffffff42"><rect x="36" y="28" width="68" height="68" rx="34"/><rect x="995" y="29" width="150" height="64" rx="32"/></g>
+<path d="M75 48l-14 14 14 14" stroke="white" fill="none" stroke-width="6" stroke-linecap="round"/><text x="1070" y="71" font-size="29" text-anchor="middle" font-weight="550">Queue</text>
+<g clip-path="url(#cover)"><svg xmlns="http://www.w3.org/2000/svg" x="712" y="106" width="408" height="408" viewBox="0 0 600 600"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#29124e"/><stop offset=".76" stop-color="#fd8468"/></linearGradient></defs><rect x="712" y="106" width="408" height="408" fill="url(#sky)"/><circle cx="300" cy="348" r="155" fill="#ffe299"/><path d="M75 310H440M140 336H400M205 360H370" stroke="#542453" stroke-width="7" stroke-linecap="round" opacity=".52"/><path d="M0 452 C215 342 415 560 600 440V600H0Z" fill="#391750"/><path d="M0 510 C215 440 415 618 600 498V600H0Z" fill="#130a29"/><path d="M0 568 C215 538 415 676 600 556V600H0Z" fill="#0e081d"/></svg></g>
+<g text-anchor="middle"><text x="349" y="190" font-size="55" font-weight="700">Golden Hour</text><text x="349" y="243" font-size="35" fill="#f3dde5">Open Pod Studio</text>
+<text x="349" y="285" font-size="26" fill="#dec6d1">Open Pod Sessions</text></g>
+<path d="M65 344H632" stroke="#ffffff45" stroke-width="9" stroke-linecap="round"/><path d="M65 344H276" stroke="white" stroke-width="9" stroke-linecap="round"/>
+<g font-size="21" fill="#f6e8ed"><text x="64" y="383">0:09</text><text x="578" y="383">−0:15</text></g>
+<path d="M164 441l-43 28 43 28v-56l43-28v56l-43-28" visibility="hidden"/>
+<g transform="translate(0 469)"><path d="M185-26l-39 26 39 26V-26l40 0-40 26 40 26V-26Z" fill="none"/><path d="M178-24L141 0l37 24ZM216-24L179 0l37 24ZM514-24l37 24-37 24ZM476-24l37 24-37 24Z"/>
+<rect x="323" y="-32" width="17" height="64" rx="5"/><rect x="357" y="-32" width="17" height="64" rx="5"/></g></svg>

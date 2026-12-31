@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html data-finishes="[&quot;Skins&quot;, &quot;Wheel color&quot;, &quot;Patterns&quot;, &quot;Flat&quot;, &quot;Glow&quot;, &quot;Reset appearance&quot;, &quot;Original&quot;]" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Pod</title>
+
+<meta name="theme-color" content="#f8f8fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090a0f" media="(prefers-color-scheme: dark)">
+
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-icon-167x167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#6944cc">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="msapplication-config" content="/browserconfig.xml">
+<link rel="icon" href="assets/sound.svg?v=duo1" sizes="any" type="image/svg+xml">
+<link rel="stylesheet" href="assets/duo-70e698dff4.css">
+
+<link rel="stylesheet" href="assets/encore.css"><link rel="stylesheet" href="assets/hinge-1783d33548.css">
+<script src="assets/fold19-d9602bd335.js" defer></script>
+<link rel="stylesheet" href="assets/player19-71119ecb69.css"><script defer src="assets/strings19-303550dc6a.js"></script><script defer src="assets/hls.light.min.js"></script><script defer src="assets/arcade103.js"></script><script defer src="assets/tour26.js"></script><link rel="stylesheet" href="assets/nav19-5a9964bdce.css"><link rel="stylesheet" href="assets/tour19-705af6e39f.css"><meta name="robots" content="noindex"><link rel="stylesheet" href="assets/skin19-style.css"><link rel="stylesheet" href="assets/regular26.css"><link rel="stylesheet" href="assets/update18.css?v=105"></head>
+<body>
+
+
+<main id="main-content">
+<section class="wrap hero" aria-labelledby="headline" hidden="hidden">
+<div class="copy">
+
+<h1 id="headline">Your music.<br><em>One wheel.</em></h1>
+<p class="intro">Open Pod is a free, open-source music player for your <a href="https://www.navidrome.org/" target="_blank" rel="noopener">Navidrome</a> library. Turn the wheel to find a song, or unfold your iPhone Duo to see the whole collection.</p>
+<div class="actions"><a class="button primary" href="https://github.com/gruenwelt/openpod">View on GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a class="button secondary try" href="#demo"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" class="icon"><path d="M5 3 17 10 5 17Z"></path></svg>Try live demo</a></div>
+</div>
+<div class="visual" dir="ltr">
+<canvas aria-hidden="true"></canvas>
+<div class="product" id="duo-preview" data-unfold="Unfold" data-fold="Fold"><span class="device">
+<span class="screen"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Now playing on the iPhone Duo cover display, with a circular control wheel below the album artwork." fetchpriority="high" loading="lazy">
+<img class="night" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" loading="lazy"></span>
+<img class="frame" src="assets/screens/frame-closed.webp" alt=""><span class="lens" aria-hidden="true"></span><span class="hardware" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div>
+<div class="duo-tools"><div class="switch" role="group" aria-label="Player appearance" hidden>
+<button data-look="light" aria-pressed="true"><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"></path></svg>Light</button>
+<button data-look="dark" aria-pressed="false"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg>Dark</button></div>
+<div hidden class="positions" role="group" aria-label="iPhone Duo"><button type="button" aria-controls="duo-preview" data-angle="rotate" title="Rotate" aria-label="Rotate" aria-pressed="false"><svg viewBox="-1 -1 28 28" aria-hidden="true"><rect x="7" y="7" width="12" height="12" rx="1.8"></rect><path d="M2 7V5a3 3 0 0 1 3-3h4M7 .5 9 2 7 4M24 19v2a3 3 0 0 1-3 3h-4m2-2-2 2 2 1"></path></svg></button><button type="button" aria-controls="duo-preview" data-angle="closed" title="Fold" aria-label="Fold" aria-pressed="false"><svg viewBox="-1 -1 28 28" aria-hidden="true"><path d="M6 3h12q2 0 2 2v16q0 2-2 2H6zM9 21h7M17 6h.1"></path></svg></button><button type="button" aria-controls="duo-preview" data-angle="book" title="Half open" aria-label="Half open" aria-pressed="false"><svg viewBox="-1 -1 28 28" aria-hidden="true"><path d="M2 5q0-2 2-1l9 1.6L22 4q2-1 2 1v16q0 2-2 1l-9-1.6L4 22q-2 1-2-1z"></path></svg></button><button type="button" aria-controls="duo-preview" data-angle="open" title="Unfold" aria-label="Unfold" aria-pressed="false"><svg viewBox="-1 -1 28 28" aria-hidden="true"><rect x="1.5" y="4" width="23" height="18" rx="3"></rect><path d="M10 19.5h6"></path></svg></button></div>
+</div></div></section>
+<section class="library" id="library" hidden="hidden"><div class="wrap split">
+<div><p class="kicker"><svg class="icon duo" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM12 5v14"></path></svg> Inside iPhone Duo</p>
+<h2>Unfold your library.</h2><p class="intro">Keep listening as you open your iPhone Duo. Browse artists and albums side by side, sort songs and tap a heart to save a favorite.</p>
+<a class="more" href="about.html">More about Open Pod <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a></div>
+<div class="wide"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="The iPhone Duo inner screen with playlists, artists, albums and songs in a single view."><img class="inside-dark" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" decoding="async" fetchpriority="low" loading="lazy"><img loading="lazy" class="frame" alt="" src="assets/screens/frame-open.webp"><span class="hardware" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+</div></section><section id="demo" class="performance" aria-labelledby="wheel-title"><div class="stage" dir="ltr">
+    <canvas class="stars" aria-hidden="true"></canvas>
+    <div class="device demo" lang="en" data-step="0" dir="ltr">
+ <div class="screen"><img class="physical" src="assets/preview/radio15-light.webp" alt="" draggable="false">
+ <div class="lcd" aria-label="Open Pod" role="group"></div>
+ <div class="wheel" tabindex="0" role="group" aria-label="Click wheel. Use arrows to scroll, Enter to select, Escape to go back.">
+ <button class="hub" aria-label="Select"></button><button class="back" aria-label="Menu"></button><button class="previous" aria-label="Previous song"></button><button class="forward" aria-label="Next song"></button><button class="toggle" aria-label="Play or pause"></button></div>
+ <span class="touch" aria-hidden="true"></span></div><img class="frame" src="assets/screens/frame-closed.webp" alt=""><span class="lens" aria-hidden="true"></span><span class="hardware" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+    <button class="motion-key" hidden data-play="Play animation" data-pause="Pause animation" aria-label="Pause animation"></button></div><div class="wrap"><div class="trybar" dir="ltr"><button class="use" data-start="Try live demo" data-watch="Watch demo">Try live demo</button></div><h2 id="wheel-title">The click wheel</h2><p>Turn to scroll, press the center to select, and feel a tick with each step.</p></div></section></main>
+
+</body>
+</html>

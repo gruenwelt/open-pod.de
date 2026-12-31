@@ -1,0 +1,16 @@
+.dressed .screen{isolation:isolate;background:#254939}
+.dressed .screen img{clip-path:inset(3.1% 16.2% 59.5% round 2.2%);z-index:1}
+.dressed .screen:before,.dressed .screen:after{content:"";position:absolute;inset:0}
+.dressed .screen:before{background:var(--skin,url(print16-13.webp) center/36% auto repeat)}
+.dressed .screen:after{background:var(--tint,#ffdc79) url(preview/menu-light.webp) center/100% 100% no-repeat;background-blend-mode:multiply;clip-path:ellipse(39.35% 27.1% at 50% 70.34%)}
+[data-theme=dark] .dressed .screen:before,body[data-look=dark] .dressed .screen:before{filter:brightness(.46) saturate(.55)}
+[data-theme=dark] .dressed .screen:after,body[data-look=dark] .dressed .screen:after{filter:brightness(.55) saturate(.75)}
+.skin-stage{position:relative;text-align:center;isolation:isolate;overflow:hidden;border-radius:32px;background:radial-gradient(ellipse at bottom,#917bff59,transparent 71%),var(--panel);margin-block:48px;padding:clamp(28px,5vw,68px) 12px 0}
+.skin-stage h2{font-size:clamp(34px,6vw,80px);line-height:1.04;letter-spacing:-.05em;margin:0}
+.skin-stage:lang(ar) h2{letter-spacing:normal}
+.skin-stage p{color:var(--muted);margin:14px auto 24px;font-size:clamp(16px,2vw,22px)}
+.skin-fan{width:min(90%,720px);margin:auto;position:relative;aspect-ratio:1.55/1;direction:ltr}
+.skin-fan .device{position:absolute;width:43%;top:0;left:28.5%}
+.skin-fan .device:first-child{left:4%;top:13%;transform:rotate(-14deg)}
+.skin-fan .device:nth-child(2){left:53%;top:13%;transform:rotate(14deg)}
+.skin-stage button{position:absolute;bottom:14px;right:14px;width:44px;height:44px;border-radius:50%;background:#181827dd;color:white;font-size:18px;z-index:3;display:grid;place-items:center}

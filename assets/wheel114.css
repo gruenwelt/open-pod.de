@@ -1,0 +1,6 @@
+#demo .demo .wheel{background:var(--tint,#fff) url(ArtLight113.webp) center 93.3% / 128% auto no-repeat!important;background-blend-mode:multiply!important;box-shadow:0 2px 6px #0004!important}
+body[data-look=dark] #demo .demo:not(.painted) .wheel{background-image:url(ArtDark113.webp)!important}
+#demo .demo.painted[style*="--tint: #e52639"] .wheel{background-image:url(Arcade114.webp)!important;background-color:white!important}
+#demo .demo .wheel:before,#demo .demo .wheel button:after{display:none!important}
+#demo .demo .wheel button:not(.pressed){background:none!important;box-shadow:none!important}
+#demo .demo .wheel button.pressed{background:#9e83fa4d!important}

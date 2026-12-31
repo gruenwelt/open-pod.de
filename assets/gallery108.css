@@ -1,0 +1,9 @@
+
+#carplay .views107{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;max-width:895px;margin:24px auto 16px}
+#carplay .views107 button,#carplay .views107 button[aria-pressed=true]{padding:0;background:transparent;color:var(--muted);font:550 14px/1.35 system-ui;cursor:pointer;border-radius:10px}
+#carplay .views107 button img{width:100%;height:auto;display:block;border-radius:9% / 18%;border:3px solid #16141d;background:#16141d;box-sizing:border-box;margin-bottom:9px}
+#carplay .views107 button[aria-pressed=true]{color:var(--fg);font-weight:700}
+#carplay .views107 button[aria-pressed=true] img{outline:3px solid var(--accent);outline-offset:3px}
+#carplay .views107 button:hover img{filter:brightness(1.16)}
+#carplay .views107 button:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+@media(max-width:760px){#carplay .views107{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}#carplay .views107 button{font-size:12px}}

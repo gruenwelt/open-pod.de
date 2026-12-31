@@ -1,0 +1,34 @@
+
+#carplay .drive18{display:block;max-width:895px}
+#carplay .views107{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:20px auto}
+#carplay .views107 button{border-radius:24px;padding:12px clamp(10px,2vw,24px);background:var(--chip);color:var(--fg);font:600 clamp(13px,1.5vw,16px) system-ui;min-height:44px}
+#carplay .views107 button[aria-pressed=true]{background:#6944cc;color:white}
+#carplay .drive18 img[hidden]{display:none}
+#carplay .drive18 img{height:auto;aspect-ratio:auto;background:#17151c}
+.details .control107{text-align:center;max-width:660px;margin:0 auto 38px}
+.control107 p{color:var(--muted);margin:14px auto}
+html:not(.duo-live) #demo #demo-duo:not(.regular) .flat{filter:none;box-shadow:none;background:linear-gradient(145deg,#bbb,#524f4f 38%,#e0dedd 70%,#595858);border-radius:7.4% / 10.4%}
+html:not(.duo-live) #demo #demo-duo:not(.regular) .flat:before{content:"";position:absolute;inset:2px;background:#111;border-radius:inherit}
+#demo #demo-duo:not(.regular) .flat img.frame{display:none!important}
+#demo #demo-duo:not(.regular) .music-head{padding-inline:26px}
+#demo #demo-duo:not(.regular) .native-pane{padding-top:10px}
+#demo .demo.painted .fold-pixels:after{display:none!important}
+#demo .demo .wheel{isolation:isolate;overflow:visible;z-index:3;--wheel-color:var(--tint,#f6f5f8);--legend:#404046;box-shadow:0 1px 3px #0005,inset 0 0 0 1px #0002,inset 0 1px 3px #fff3;background:radial-gradient(circle,#fff1 0 13%,#0004 13.6%,transparent 14%,#0001 35%,#fff1 51%,#0006 54%,#fff2 56%,transparent 61%,#0002 70%),var(--wheel-color)}
+#demo .demo:not(.painted) .wheel{--wheel-color:#eeeef2}
+#demo .demo.painted.dark-ink .wheel{--wheel-color:var(--deep);--legend:white}
+#demo .demo.painted.dark-ink[style*="--deep: #c00017"] .wheel{--wheel-color:#791f29}
+#demo .demo .wheel:before{content:"";position:absolute;inset:11%;border-radius:50%;box-shadow:0 0 0 1px #0004,0 1px 2px #fff3,inset 0 1px 4px #0004;pointer-events:none}
+#demo .demo .wheel button:after{content:"";position:absolute;inset:15%;background:var(--legend);pointer-events:none}
+#demo .demo .wheel .hub:after{inset:0;border-radius:50%;background:linear-gradient(145deg,#fff1,#0001);box-shadow:inset 0 0 0 1px #0004,0 1px 1px #fff2}
+#demo .demo .wheel .previous:after,#demo .demo .wheel .forward:after{inset:42% 26%;clip-path:polygon(0 0,12% 0,12% 44%,55% 0,55% 45%,100% 0,100% 100%,55% 55%,55% 100%,12% 56%,12% 100%,0 100%)}
+#demo .demo .wheel .forward:after{transform:rotate(180deg)}
+#demo .demo .wheel .toggle:after{inset:35% 33%;clip-path:polygon(0 0,42% 50%,0 100%,0 0,55% 0,55% 100%,71% 100%,71% 0,84% 0,84% 100%,100% 100%,100% 0)}
+#demo .demo .wheel .back:after{content:"menu";display:grid;place-items:center;color:var(--legend);font:700 4cqw system-ui;background:none}
+#demo .demo .wheel{container-type:inline-size}
+#demo .demo .wheel button{z-index:1}
+#demo .demo .touch{z-index:5;pointer-events:none}
+
+#demo .demo.painted.dark-ink .wheel{--wheel-color:color-mix(in srgb,var(--deep) 56%,#33212a)}
+#demo .demo .wheel .back:after{font-size:4.7cqw;font-weight:650}
+#demo .demo.painted.dark-ink .wheel button:after{opacity:.94}
+#demo .wheel .hub{box-shadow:0 1px 1px #fff2,inset 0 1px 3px #0004}

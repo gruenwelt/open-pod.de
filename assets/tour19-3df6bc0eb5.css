@@ -1,0 +1,18 @@
+html,body{height:100%;margin:0;overflow:hidden;background:transparent}
+body>:not(main,dialog),main>:not(#demo),#demo>:not(.stage),#demo .stage :is(.stars,.motion-key),#demo .enlarge-pod,#demo .display-picker{display:none!important}
+#demo,#demo .stage{margin:0;padding:0;width:100vw;height:100dvh!important;max-height:100dvh;overflow:hidden;background:transparent}
+
+#demo .play-device .cover,#demo .play-device .flat{filter:none}
+#demo .guide-tools{max-height:97dvh}
+:root,:root[data-theme=light]{background:transparent}
+/* The handset already provides its own camera, edges and controls. */
+#demo .play-device :is(.frame,.hardware,.lens,.metal),#demo .flat:after{display:none!important}
+#demo .play-device .cover .screen{border-radius:16px}
+#demo .play-device .flat .library-ui{border-radius:12px}
+#demo .play-device .cover .screen .physical{border-radius:16px}
+main{height:100%}
+#demo,#demo .stage{height:100%!important;max-height:100%;transition:none;min-height:0}
+#demo .stage{container-type:size}
+#demo .play-device{width:min(102cqw,71cqh);max-width:102cqw}
+
+#demo .stage{grid-template-columns:100%}

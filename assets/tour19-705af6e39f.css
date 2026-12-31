@@ -1,0 +1,45 @@
+html,body{height:100%;margin:0;overflow:hidden;background:transparent}
+body>:not(main,dialog),main>:not(#demo),#demo>:not(.stage),#demo .stage :is(.stars,.motion-key),#demo .enlarge-pod,#demo .display-picker{display:none!important}
+#demo,#demo .stage{margin:0;padding:0;width:100vw;height:100dvh!important;max-height:100dvh;overflow:hidden;background:transparent}
+
+#demo .play-device .cover,#demo .play-device .flat{filter:none}
+#demo .guide-tools{max-height:97dvh}
+:root,:root[data-theme=light]{background:transparent}
+/* The handset already provides its own camera, edges and controls. */
+#demo .play-device :is(.frame,.hardware,.lens,.metal),#demo .flat:after{display:none!important}
+#demo .play-device .cover .screen{border-radius:16px}
+#demo .play-device .flat .library-ui{border-radius:12px}
+#demo .play-device .cover .screen .physical{border-radius:16px}
+main{height:100%}
+#demo,#demo .stage{height:100%!important;max-height:100%;transition:none;min-height:0}
+#demo .stage{container-type:size}
+#demo .play-device{width:min(102cqw,71cqh);max-width:102cqw}
+
+#demo .stage{grid-template-columns:100%}
+
+/* A single outline stays on the control after the brief tap. */
+.native-pane .lesson-target {
+  --lesson-accent: #7642df;
+  outline: 4px solid var(--lesson-accent);
+  outline-offset: -4px;
+  position: relative;
+  z-index: 1;
+}
+body[data-look=dark] .native-pane .lesson-target { --lesson-accent: #c29bff }
+.native-pane :is(.music-head,.library-foot) .lesson-target { outline-offset: 1px }
+.native-pane .lesson-target[type=range] { outline-offset: 7px }
+@media (prefers-reduced-motion:no-preference) {
+  .native-pane .lesson-target { animation: lesson-tap .62s ease-out }
+  .native-pane .lesson-target.lesson-press { animation: lesson-press 3.2s ease-out }
+  @keyframes lesson-press {
+    0% { outline-color: transparent }
+    18%,88% { outline-width: 6px; scale: var(--lesson-scale,1); box-shadow:0 0 0 8px color-mix(in srgb,var(--lesson-accent) 20%,transparent) }
+  }
+  .native-pane :is(.music-head button,.save,.library-foot button,[data-cmd=new]).lesson-target { --lesson-scale: .88 }
+  .native-pane [data-cmd=refresh].lesson-target svg { animation: lesson-refresh .85s ease-out }
+  @keyframes lesson-tap {
+    0% { outline-color: transparent }
+    38% { outline-width: 6px; scale: var(--lesson-scale,1) }
+  }
+  @keyframes lesson-refresh { to { transform: rotate(1turn) } }
+}

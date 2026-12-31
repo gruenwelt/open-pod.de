@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="1000" height="713" viewBox="0 0 1000 713">
+<defs>
+<linearGradient id="hinge">
+<stop stop-color="#565654"/><stop offset=".18" stop-color="#dad9d1"/><stop offset=".36" stop-color="#fffef6"/><stop offset=".68" stop-color="#aaa9a1"/><stop offset="1" stop-color="#292929"/>
+</linearGradient>
+<linearGradient id="metal" x2=".95" y2=".32">
+<stop stop-color="#777672"/><stop offset=".12" stop-color="#e4e3df"/><stop offset=".32" stop-color="#999892"/><stop offset=".68" stop-color="#eeeae1"/><stop offset=".94" stop-color="#817f79"/><stop offset="1" stop-color="#ceccc6"/>
+</linearGradient>
+<linearGradient id="glint" x2="0" y2="1">
+<stop stop-color="white"/><stop offset=".05" stop-color="#4c4a45"/><stop offset=".5" stop-color="#bbb9b1"/><stop offset=".94" stop-color="#575550"/><stop offset="1" stop-color="#eee"/>
+</linearGradient>
+</defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M78 3H919c49 0 77 28 77 77V635c0 49 -28 77 -77 77H78c-49 0 -77 -28 -77 -77V80c0 -49 28 -77 77 -77Z M78 11H919c44 0 69 25 69 69V635c0 44 -25 69 -69 69H78c-44 0 -69 -25 -69 -69V80c0 -44 25 -69 69 -69Z"/>
+<path fill="#19191a" fill-rule="evenodd" d="M78 7H919c47 0 73 26 73 73V635c0 47 -26 73 -73 73H78c-47 0 -73 -26 -73 -73V80c0 -47 26 -73 73 -73Z M78 20H919c38 0 60 22 60 60V635c0 38 -22 60 -60 60H78c-38 0 -60 -22 -60 -60V80c0 -38 22 -60 60 -60Z"/>
+<path fill="#090909" fill-rule="evenodd" d="M78 17H919c40 0 63 23 63 63V635c0 40 -23 63 -63 63H78c-40 0 -63 -23 -63 -63V80c0 -40 23 -63 63 -63Z M78 20H919c38 0 60 22 60 60V635c0 38 -22 60 -60 60H78c-38 0 -60 -22 -60 -60V80c0 -38 22 -60 60 -60Z"/>
+<path stroke="#555552" stroke-width="2" d="M498 3v5M498 707v5"/>
+</svg>
