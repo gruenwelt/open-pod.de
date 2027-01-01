@@ -2,7 +2,10 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const picker = document.querySelector('#locales');
   const current = document.documentElement.lang;
-  const target = location.pathname.split('/').pop() || 'index.html';
+  const locales = ['en', 'de', 'es', 'fr', 'it', 'pt-BR', 'ja', 'ko', 'zh-Hans',
+    'nl', 'sv', 'da', 'nb', 'id', 'ms', 'vi', 'uk', 'ru', 'ar'];
+  const pages = ['index.html', 'about.html', 'privacy.html', 'support.html', 'tour.html'];
+  const target = pages.find(page => location.pathname.endsWith('/' + page)) || 'index.html';
   const base = current === 'en' ? './' : '../';
   function to(code, filename) {
     return base + (code === 'en' ? '' : code + '/') + filename;
@@ -11,13 +14,16 @@
     try { localStorage.setItem('openpod-language',code); } catch {}
   }
   picker.onchange = () => {
-    remember(picker.value);
-    location.assign(to(picker.value,target)+location.hash);
+    const selected = locales.find(code => code === picker.value);
+    if (!selected) return;
+    remember(selected);
+    location.assign(to(selected, target)+location.hash);
   };
   window.addEventListener('pageshow', () => picker.value = current);
   if(location.pathname==='/' && !location.search && !location.hash) {
     try {
-      const language = localStorage.getItem('openpod-language');
+      const stored = localStorage.getItem('openpod-language');
+      const language = locales.find(code => code === stored);
       if(language && language !== 'en' && [...picker.options].some(o=>o.value===language))
         location.replace(to(language,'index.html'));
     } catch {}
