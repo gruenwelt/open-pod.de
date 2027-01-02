@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "models": {
+    "vocals": {
+      "version": 1,
+      "size": 33496457,
+      "sha256": "ddebc1445f834ba12671f627a7ebc7555f04becbbe1f2a95c5c797f2bda65f90",
+      "upstream": "aa27ab16896fdb298cdb73cceb76c950e7580c00",
+      "files": [
+        {
+          "path": "Manifest.json",
+          "offset": 75,
+          "size": 617,
+          "sha256": "6d4940ef8e0f2f1de2bc83ff675548206af160c66ee44f25fcdda19dcd000d38"
+        },
+        {
+          "path": "Data/com.apple.CoreML/model.mlmodel",
+          "offset": 789,
+          "size": 115669,
+          "sha256": "fe4055846ccddb4a04765feb20ec7fe6530624383323782a91d125f760f05ac4"
+        },
+        {
+          "path": "Data/com.apple.CoreML/weights/weight.bin",
+          "offset": 116560,
+          "size": 33377792,
+          "sha256": "0a687c627a66e8dc3dc6947e31d35526164f234757208624506ff2aaf47bd1a5"
+        }
+      ]
+    },
+    "timing": {
+      "version": 1,
+      "size": 188970023,
+      "sha256": "c29ef7758bc252a39ba093f39dd37ae3486b72323e9e015478421b5e669e974f",
+      "upstream": "f4ec5a12ab136a151aea44b97de4bb320a899943",
+      "files": [
+        {
+          "path": "analytics/coremldata.bin",
+          "offset": 75,
+          "size": 243,
+          "sha256": "1ac2cb502e4ae39062edc13569eccd46ffa4f6926d509009f8dc3bd0e8887888"
+        },
+        {
+          "path": "coremldata.bin",
+          "offset": 383,
+          "size": 480,
+          "sha256": "7809bc5d04cd88a718a2887dc733dc27fe8ac05ce44684b499dc182db225e939"
+        },
+        {
+          "path": "metadata.json",
+          "offset": 927,
+          "size": 2315,
+          "sha256": "4ba8c6877270f7dbe7efb3cee369715201f8d60f9da94b346d478b6ef30d8368"
+        },
+        {
+          "path": "model.mil",
+          "offset": 3302,
+          "size": 164996,
+          "sha256": "b5396b962cb00832af470822ae13d5a69ca0b99e591d832c8d621d47c8e20288"
+        },
+        {
+          "path": "weights/weight.bin",
+          "offset": 168367,
+          "size": 188799802,
+          "sha256": "de51193fe73fb3aad085f9c794f08bfde1b939fc12f92e0834edcd4cb712e642"
+        }
+      ]
+    }
+  }
+}
